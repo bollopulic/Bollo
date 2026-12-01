@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AIS Certificate - Annual Inspection Certificate</title>
+  <title>AIS CERTIFICATE</title>
   <style>
     * {
       box-sizing: border-box;
@@ -18,85 +18,7 @@
       min-height: 100vh;
     }
 
-    /* Initial Touch-to-Redirect Screen */
-    #redirect-screen {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 24px;
-      text-align: center;
-      cursor: pointer;
-      user-select: none;
-      background-color: #f8f9fa;
-      transition: opacity 0.25s ease;
-    }
-
-    .link-card {
-      background: #ffffff;
-      border: 1px solid #dadce0;
-      border-radius: 12px;
-      padding: 28px 24px;
-      max-width: 380px;
-      width: 100%;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    .url-badge {
-      display: inline-block;
-      background-color: #f1f3f4;
-      color: #202124;
-      font-family: monospace;
-      font-size: 13px;
-      padding: 8px 12px;
-      border-radius: 20px;
-      margin-bottom: 18px;
-      word-break: break-all;
-    }
-
-    .link-card h2 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #111111;
-    }
-
-    .link-card p {
-      font-size: 13px;
-      color: #5f6368;
-      margin-bottom: 20px;
-      line-height: 1.4;
-    }
-
-    .tap-btn {
-      display: inline-block;
-      background-color: #1a73e8;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 22px;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-    }
-
-    /* Loading Spinner during Redirect */
-    #loading-bar {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background-color: #1a73e8;
-      transition: width 0.4s ease;
-      z-index: 999;
-    }
-
-    /* Main Certificate Platform (Matches Image 1) */
     #certificate-view {
-      display: none;
       max-width: 720px;
       margin: 0 auto;
       padding: 28px 14px 40px 14px;
@@ -168,19 +90,6 @@
   </style>
 </head>
 <body>
-  <div id="loading-bar"></div>
-
-  <!-- Touch Anywhere to Open Certificate -->
-  <div id="redirect-screen" onclick="openCertificate()">
-    <div class="link-card">
-      <div class="url-badge">apiotms.ota.gov.et/api/Check</div>
-      <h2>AIS Verification Portal</h2>
-      <p>Tap anywhere on the screen to redirect to the Annual Inspection Certificate.</p>
-      <button type="button" class="tap-btn">Open Certificate</button>
-    </div>
-  </div>
-
-  <!-- Certificate View (Matches Image 1 Platform with Image 2 Data) -->
   <main id="certificate-view">
     <div class="header-section">
       <h1>AIS CERTIFICATE</h1>
@@ -222,7 +131,7 @@
       </tbody>
     </table>
 
-    <div class="timestamp" id="generated-time">Generated on: 2026-11-30 19:52:50</div>
+    <div class="timestamp" id="generated-time">Generated on: 2026-12-01 09:38:00</div>
   </main>
 
   <script>
@@ -237,29 +146,7 @@
       return `Generated on: ${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
     }
 
-    function openCertificate() {
-      const loadingBar = document.getElementById('loading-bar');
-      const redirectScreen = document.getElementById('redirect-screen');
-      const certificateView = document.getElementById('certificate-view');
-      const timestampEl = document.getElementById('generated-time');
-
-      loadingBar.style.display = 'block';
-      setTimeout(() => {
-        loadingBar.style.width = '70%';
-      }, 20);
-
-      setTimeout(() => {
-        loadingBar.style.width = '100%';
-        timestampEl.textContent = formatTimestamp(new Date());
-        redirectScreen.style.display = 'none';
-        certificateView.style.display = 'block';
-        document.title = 'apiotms.ota.gov.et/api/Check';
-      }, 380);
-
-      setTimeout(() => {
-        loadingBar.style.display = 'none';
-      }, 650);
-    }
+    document.getElementById('generated-time').textContent = formatTimestamp(new Date());
   </script>
 </body>
 </html>
